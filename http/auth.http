@@ -1,0 +1,32 @@
+@base_url=http://127.0.0.1:8000/api
+
+### register
+POST {{base_url}}/auth/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Aaron Jauregui Sifuentes",
+    "email": "aaronjau21@gmail.com",
+    "password": "123456789"
+}
+
+
+
+### Login
+POST {{base_url}}/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "aaronjau21@gmail.com",
+    "password": "123456789"
+}
+
+
+
+### Me
+POST {{base_url}}/auth/me
+Accept: application/json
+Content-Type: application/json
+Authorization: bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3OTY5NjA0NjgsImV4cCI6MTc5Njk2NDA2OCwibmJmIjoxNzk2OTYwNDY4LCJqdGkiOiJGWmhmV3N1NnhuMXRqZUY2Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.IgRaa-VpcMQQcFMMD7cowgQJ0NNSZIN61ZvUGXH0WrA
