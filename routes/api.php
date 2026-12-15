@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RolePermissionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -12,4 +13,10 @@ Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::post('me', [AuthController::class, 'me']);
     });
+});
+
+Route::prefix('administracion')->group(function () {
+    Route::get('role', [RolePermissionController::class, 'index']);
+    Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
+    Route::post('role', [RolePermissionController::class, 'store']);
 });

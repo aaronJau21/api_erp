@@ -1,0 +1,6 @@
+@base_url=http://127.0.0.1:8000/api
+
+### listar
+
+GET {{base_url}}/administracion/permisos
+Accept: application/json

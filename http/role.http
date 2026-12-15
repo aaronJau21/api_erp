@@ -1,0 +1,22 @@
+@base_url=http://127.0.0.1:8000/api
+
+### listar
+
+GET {{base_url}}/administracion/role?page=3
+Accept: application/json
+
+
+
+### Crear
+
+POST {{base_url}}/administracion/role
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Prueba",
+    "permissions": [
+        "roles.listar",
+        "productos.listar"
+    ]
+}
