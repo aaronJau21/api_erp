@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\NotFoundException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -24,7 +25,7 @@ class AuthController extends Controller
         $credentials = $request->validated();
 
         if (! $token = Auth::attempt($credentials)) {
-            return response()->json(['error' => 'No Autorizado'], 401);
+            throw new NotFoundException('No Autorizado');
         }
 
         return $this->respondWithToken($token);
