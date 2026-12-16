@@ -20,3 +20,10 @@ Content-Type: application/json
         "productos.listar"
     ]
 }
+
+
+
+### Por ID
+
+GET {{base_url}}/administracion/role/13
+Accept: application/json

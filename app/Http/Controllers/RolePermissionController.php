@@ -65,9 +65,18 @@ class RolePermissionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(int $id): JsonResponse
     {
-        //
+        $role = Role::select(['id', 'name'])
+            ->with('permissions:id,name')
+            ->where('id', $id)
+            ->first();
+
+        $role->permissions->makeHidden('pivot');
+
+        return response()->json([
+            'role' => $role
+        ], 200);
     }
 
     /**

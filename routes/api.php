@@ -16,7 +16,11 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::prefix('administracion')->group(function () {
-    Route::get('role', [RolePermissionController::class, 'index']);
-    Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
+    // Roles
     Route::post('role', [RolePermissionController::class, 'store']);
+    Route::get('role', [RolePermissionController::class, 'index']);
+    Route::get('role/{id}', [RolePermissionController::class, 'show']);
+    
+    // Permisos
+    Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
 });
