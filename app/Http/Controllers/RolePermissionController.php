@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\NotFoundException;
 use App\Http\Requests\RolePermission\RoleRequest;
+use App\Http\Requests\RolePermission\RoleUpdateRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -72,26 +75,51 @@ class RolePermissionController extends Controller
             ->where('id', $id)
             ->first();
 
+        if (! $role) {
+            throw new NotFoundException('No se encontro el Permiso');
+        }
+
         $role->permissions->makeHidden('pivot');
 
         return response()->json([
-            'role' => $role
+            'role' => $role,
         ], 200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(RoleUpdateRequest $request, int $id): JsonResponse
     {
-        //
+        $role = Role::findOrFail($id);
+
+        $role->update(['name' => $request->name]);
+        $role->syncPermissions($request->permissions);
+
+        return response()->json([
+            'role' => [
+                'id' => $role->id,
+                'name' => $role->name,
+                'permission_pluck' => $role->permissions->pluck('name'),
+                'created_at' => $role->created_at->format('Y-m-d h:i A'),
+            ],
+        ], 200);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(int $id): Response
     {
-        //
+
+        $role = Role::where('id', $id)->first();
+
+        if (! $role) {
+            throw new NotFoundException('No se encontro el Permiso');
+        }
+
+        $role->delete();
+
+        return response()->noContent();
     }
 }

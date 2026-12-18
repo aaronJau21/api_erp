@@ -27,3 +27,26 @@ Content-Type: application/json
 
 GET {{base_url}}/administracion/role/13
 Accept: application/json
+
+
+
+### Update
+
+PUT {{base_url}}/administracion/role/12
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Prueba",
+    "permissions": [
+        "roles.listar",
+        "productos.listar",
+        "productos.eliminar"
+    ]
+}
+
+
+### Delete
+
+DELETE {{base_url}}/administracion/role/13
+Accept: application/json

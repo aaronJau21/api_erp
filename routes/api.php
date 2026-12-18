@@ -20,7 +20,9 @@ Route::prefix('administracion')->group(function () {
     Route::post('role', [RolePermissionController::class, 'store']);
     Route::get('role', [RolePermissionController::class, 'index']);
     Route::get('role/{id}', [RolePermissionController::class, 'show']);
-    
+    Route::put('role/{id}', [RolePermissionController::class, 'update']);
+    Route::delete('role/{id}', [RolePermissionController::class, 'destroy']);
+
     // Permisos
     Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
 });
