@@ -1,0 +1,25 @@
+@base_url=http://127.0.0.1:8000/api
+
+### listar
+
+GET {{base_url}}/administracion/users
+Accept: application/json
+
+
+### Create
+
+POST {{base_url}}/administracion/users
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Aaron",
+    "email": "aaronjau21@gmail.com",
+    "phone": "959467609",
+    "type_document" : "dni", 
+    "n_document" : "72667844",
+    "address": "Calle Diego de Almagro 238, La Molina",
+    "gender": "M",
+    "password": "1234567890",
+    "surname": "Jauregui Sifuentes"
+}

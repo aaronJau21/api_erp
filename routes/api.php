@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RolePermissionController;
+use App\Http\Controllers\UserAccessController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -15,6 +16,8 @@ Route::prefix('auth')->group(function () {
     });
 });
 
+// Falta incuir ->middleware('auth:api')
+
 Route::prefix('administracion')->group(function () {
     // Roles
     Route::post('role', [RolePermissionController::class, 'store']);
@@ -25,4 +28,8 @@ Route::prefix('administracion')->group(function () {
 
     // Permisos
     Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
+
+    // Users
+    Route::get('users', [UserAccessController::class, 'index']);
+    Route::post('users', [UserAccessController::class, 'store']);
 });
