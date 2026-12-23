@@ -7,6 +7,7 @@ use Spatie\Permission\Models\Role;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    loginWith('roles.editar');
     Permission::create(['name' => 'ver_ventas', 'guard_name' => 'api']);
     Permission::create(['name' => 'crear_ventas', 'guard_name' => 'api']);
 });

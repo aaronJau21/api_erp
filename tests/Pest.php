@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 /*
@@ -44,7 +46,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+// Inicia sesión con un usuario nuevo que tiene solo estos permisos
+function loginWith(string ...$permissions): User
 {
-    // ..
+    foreach ($permissions as $name) {
+        Permission::findOrCreate($name, 'api');
+    }
+
+    $user = User::factory()->create();
+    $user->givePermissionTo($permissions);
+    test()->actingAs($user, 'api');
+
+    return $user;
 }

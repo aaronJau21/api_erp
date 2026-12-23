@@ -24,7 +24,10 @@ function userPayload(array $overrides = []): array
     ];
 }
 
-beforeEach(fn () => Role::create(['name' => 'Vendedor', 'guard_name' => 'api']));
+beforeEach(function () {
+    loginWith('usuarios.crear');
+    Role::create(['name' => 'Vendedor', 'guard_name' => 'api']);
+});
 
 it('creates a user with its role', function () {
     $this->postJson('/api/administracion/users', userPayload())->assertOk();

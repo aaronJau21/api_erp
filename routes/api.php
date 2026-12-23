@@ -19,7 +19,9 @@ Route::prefix('auth')->group(function () {
 Route::prefix('administracion')->middleware('auth:api')->group(function () {
     // Roles
     Route::post('role', [RolePermissionController::class, 'store'])->can('roles.crear');
-    Route::get('role', [RolePermissionController::class, 'index'])->can('roles.listar');
+    // También lo usa el select de rol al crear o editar usuarios
+    Route::get('role', [RolePermissionController::class, 'index'])
+        ->middleware('permission:roles.listar|usuarios.crear|usuarios.editar');
     Route::get('role/{id}', [RolePermissionController::class, 'show'])->can('roles.listar');
     Route::put('role/{id}', [RolePermissionController::class, 'update'])->can('roles.editar');
     Route::delete('role/{id}', [RolePermissionController::class, 'destroy'])->can('roles.eliminar');

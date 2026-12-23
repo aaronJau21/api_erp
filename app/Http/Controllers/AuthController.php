@@ -48,7 +48,13 @@ class AuthController extends Controller
      */
     public function me()
     {
-        return response()->json(Auth::user());
+        $user = Auth::user();
+
+        // El front usa los permisos para mostrar u ocultar menús y botones
+        return response()->json([
+            ...$user->toArray(),
+            'permissions' => $user->getAllPermissions()->pluck('name'),
+        ]);
     }
 
     /**
