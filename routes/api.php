@@ -18,19 +18,19 @@ Route::prefix('auth')->group(function () {
 
 Route::prefix('administracion')->middleware('auth:api')->group(function () {
     // Roles
-    Route::post('role', [RolePermissionController::class, 'store']);
-    Route::get('role', [RolePermissionController::class, 'index']);
-    Route::get('role/{id}', [RolePermissionController::class, 'show']);
-    Route::put('role/{id}', [RolePermissionController::class, 'update']);
-    Route::delete('role/{id}', [RolePermissionController::class, 'destroy']);
+    Route::post('role', [RolePermissionController::class, 'store'])->can('roles.crear');
+    Route::get('role', [RolePermissionController::class, 'index'])->can('roles.listar');
+    Route::get('role/{id}', [RolePermissionController::class, 'show'])->can('roles.listar');
+    Route::put('role/{id}', [RolePermissionController::class, 'update'])->can('roles.editar');
+    Route::delete('role/{id}', [RolePermissionController::class, 'destroy'])->can('roles.eliminar');
 
     // Permisos
     Route::get('permisos', [RolePermissionController::class, 'index_permissions']);
 
     // Users
-    Route::get('users', [UserAccessController::class, 'index']);
-    Route::post('users', [UserAccessController::class, 'store']);
-    Route::get('users/{id}', [UserAccessController::class, 'show']);
-    Route::put('users/{id}', [UserAccessController::class, 'update']);
-    Route::delete('users/{id}', [UserAccessController::class, 'destroy']);
+    Route::get('users', [UserAccessController::class, 'index'])->can('usuarios.listar');
+    Route::post('users', [UserAccessController::class, 'store'])->can('usuarios.crear');
+    Route::get('users/{id}', [UserAccessController::class, 'show'])->can('usuarios.listar');
+    Route::put('users/{id}', [UserAccessController::class, 'update'])->can('usuarios.editar');
+    Route::delete('users/{id}', [UserAccessController::class, 'destroy'])->can('usuarios.eliminar');
 });
