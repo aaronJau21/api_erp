@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\ConflictException;
-use App\Http\Requests\users\UserRequest;
+use App\Exceptions\NotFoundException;
+use App\Http\Requests\User\UserRequest;
+use App\Http\Requests\User\UserUpdateRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Response;
 
 class UserAccessController extends Controller
 {
@@ -51,7 +53,6 @@ class UserAccessController extends Controller
 
         $existsUserSurname = User::where('surname', $request->surname)->first();
 
-        Log::info($existsUserSurname);
 
         if ($existsUserSurname) {
             throw new ConflictException("El usuario con el apellido {$request->surname} ya existe");
@@ -70,8 +71,10 @@ class UserAccessController extends Controller
             'gender' => $request->gender,
         ]);
 
+        $newUser->assignRole($request->role);
+
         return response()->json([
-            'user' => $newUser
+            'user' => $newUser,
         ]);
 
     }
@@ -79,24 +82,55 @@ class UserAccessController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
-        //
+        $user = User::with('roles')->where('id', $id)->first();
+
+        if (! $user) {
+            throw new NotFoundException('No se encuentra el Usuario');
+        }
+
+        return response()->json([
+            'user' => $user,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UserUpdateRequest $request, string $id): JsonResponse
     {
-        //
+        $user = User::findOrFail($id);
+        $user->update([
+            'name' => $request->name,
+            'surname' => $request->surname,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'type_document' => $request->type_document,
+            'n_document' => $request->n_document,
+            'address' => $request->address,
+            'avatar' => $request->avatar,
+            'gender' => $request->gender,
+        ]);
+        $user->syncRoles($request->role);
+
+        return response()->json([
+            'user' => $user,
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id): Response
     {
-        //
+        $user = User::where('id', $id)->first();
+        if (! $user) {
+            throw new NotFoundException('No se encuentra el Usuario');
+        }
+
+        $user->delete();
+
+        return response()->noContent();
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\users;
+namespace App\Http\Requests\User;
 
 use App\Enum\User\Gender;
 use App\Enum\User\TypeDocument;
@@ -28,14 +28,15 @@ class UserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:3'],
             'surname' => ['required', 'string'],
-            'email' => ['required', 'email'],
+            'email' => ['required', 'email', Rule::unique('users', 'email')],
             'phone' => ['required', 'string'],
             'type_document' => ['required', 'string', Rule::enum(TypeDocument::class)],
             'n_document' => ['required', 'string'],
             'address' => ['required', 'string'],
             'avatar' => ['nullable', 'string'],
             'gender' => ['required', 'string', Rule::enum(Gender::class)],
-            'password' => ['required', 'string', 'min:9']
+            'password' => ['required', 'string', 'min:9'],
+            'role' => ['required', 'string', Rule::exists('roles', 'name')->where('guard_name', 'api')],
         ];
     }
 }

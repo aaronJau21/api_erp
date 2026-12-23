@@ -20,7 +20,9 @@ class RolePermissionController extends Controller
     {
         $search = $request->string('search');
 
-        $roles = Role::with('permissions')->whereLike('name', "%{$search}%")->orderByDesc('id')->paginate(10);
+        $perPage = min(max($request->integer('per_page', 10), 1), 100);
+
+        $roles = Role::with('permissions')->whereLike('name', "%{$search}%")->orderByDesc('id')->paginate($perPage);
 
         return response()->json([
             'total' => $roles->total(),

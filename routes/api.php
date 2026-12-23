@@ -16,9 +16,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Falta incuir ->middleware('auth:api')
-
-Route::prefix('administracion')->group(function () {
+Route::prefix('administracion')->middleware('auth:api')->group(function () {
     // Roles
     Route::post('role', [RolePermissionController::class, 'store']);
     Route::get('role', [RolePermissionController::class, 'index']);
@@ -32,4 +30,7 @@ Route::prefix('administracion')->group(function () {
     // Users
     Route::get('users', [UserAccessController::class, 'index']);
     Route::post('users', [UserAccessController::class, 'store']);
+    Route::get('users/{id}', [UserAccessController::class, 'show']);
+    Route::put('users/{id}', [UserAccessController::class, 'update']);
+    Route::delete('users/{id}', [UserAccessController::class, 'destroy']);
 });

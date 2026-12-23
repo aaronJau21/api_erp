@@ -23,3 +23,9 @@ Content-Type: application/json
     "password": "1234567890",
     "surname": "Jauregui Sifuentes"
 }
+
+
+### Show
+
+GET {{base_url}}/administracion/users/4
+Accept: application/json
